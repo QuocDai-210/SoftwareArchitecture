@@ -11,7 +11,7 @@ public sealed class Simulation
     public string Stage { get; init; } = "";
     public RoadRoute Route { get; init; } = new(1, 1, []);
     public double Progress { get; private set; }
-    public int Speed { get; private set; } = 10;
+    public int Speed { get; private set; } = 20;
     public bool Paused { get; private set; }
     public long Revision { get; private set; }
     public bool Arrived => Progress >= 1;

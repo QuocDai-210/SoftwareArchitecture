@@ -158,6 +158,73 @@ public sealed class TripWorkflow(
                     );
                 await WorkflowEvents.Release(trip, bus, ct);
                 break;
+            case TripStatus.DriverAccepted when simulation?.AutoDrive == true:
+                trip.Move(TripStatus.EnRoute);
+                await bus.Publish(
+                    new TripProgressed(
+                        Guid.NewGuid(),
+                        trip.Id,
+                        trip.DriverId!,
+                        trip.ReservationId!.Value,
+                        trip.Version,
+                        nameof(TripStatus.EnRoute),
+                        trip.Pickup,
+                        trip.Destination,
+                        trip.Quote?.Route,
+                        trip.CorrelationId
+                    ),
+                    trip.CorrelationId,
+                    ct
+                );
+                break;
+            case TripStatus.EnRoute when simulation?.AutoDrive == true:
+                try
+                {
+                    await matching.EnsureArrival(
+                        new(trip.DriverId!, trip.Id, nameof(TripStatus.PickedUp)),
+                        trip.CorrelationId,
+                        ct
+                    );
+                }
+                catch (RuleException)
+                {
+                    return;
+                }
+                trip.Move(TripStatus.PickedUp);
+                await bus.Publish(
+                    new TripProgressed(
+                        Guid.NewGuid(),
+                        trip.Id,
+                        trip.DriverId!,
+                        trip.ReservationId!.Value,
+                        trip.Version,
+                        nameof(TripStatus.PickedUp),
+                        trip.Pickup,
+                        trip.Destination,
+                        trip.Quote?.Route,
+                        trip.CorrelationId
+                    ),
+                    trip.CorrelationId,
+                    ct
+                );
+                break;
+            case TripStatus.PickedUp when simulation?.AutoDrive == true:
+                try
+                {
+                    await matching.EnsureArrival(
+                        new(trip.DriverId!, trip.Id, nameof(TripStatus.DroppedOff)),
+                        trip.CorrelationId,
+                        ct
+                    );
+                }
+                catch (RuleException)
+                {
+                    return;
+                }
+                trip.Move(TripStatus.DroppedOff);
+                trip.Move(TripStatus.PaymentPending);
+                await bus.Publish(WorkflowEvents.Completed(trip), trip.CorrelationId, ct);
+                break;
             case TripStatus.AwaitingRiderConfirmation when trip.Deadline <= DateTimeOffset.UtcNow:
                 trip.Move(TripStatus.Requested, "Báo giá hết hạn. Đang lấy giá mới.");
                 break;

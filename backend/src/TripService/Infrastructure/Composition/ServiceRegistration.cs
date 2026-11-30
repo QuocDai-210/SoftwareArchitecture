@@ -13,7 +13,8 @@ public static class ServiceRegistration
         builder.Services.AddScoped<TripRepository>();
         builder.Services.AddSingleton(
             new TripSimulationSettings(
-                builder.Configuration.GetValue<bool>("Simulation:AutoAcceptDrivers")
+                builder.Configuration.GetValue<bool>("Simulation:AutoAcceptDrivers"),
+                builder.Configuration.GetValue<bool>("Simulation:AutoDrive")
             )
         );
         builder.Services.AddScoped<LocalAuthentication>();

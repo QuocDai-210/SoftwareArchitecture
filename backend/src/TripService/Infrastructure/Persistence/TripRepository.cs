@@ -110,6 +110,14 @@ public sealed class TripRepository(TripDb db, TripSimulationSettings simulation)
                         && (simulation.AutoAcceptDrivers || t.Deadline <= now)
                     )
                     || (t.Status == TripStatus.AwaitingRiderConfirmation && t.Deadline <= now)
+                    || (
+                        simulation.AutoDrive
+                        && (
+                            t.Status == TripStatus.DriverAccepted
+                            || t.Status == TripStatus.EnRoute
+                            || t.Status == TripStatus.PickedUp
+                        )
+                    )
                 )
             )
             .OrderBy(t => t.UpdatedAt)

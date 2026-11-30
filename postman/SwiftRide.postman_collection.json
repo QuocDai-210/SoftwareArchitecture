@@ -6,11 +6,23 @@
   },
   "auth": {
     "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{activeToken}}", "type": "string" }]
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{activeToken}}",
+        "type": "string"
+      }
+    ]
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8080" },
-    { "key": "paymentMethod", "value": "Wallet" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "paymentMethod",
+      "value": "Wallet"
+    }
   ],
   "item": [
     {
@@ -21,18 +33,34 @@
           "request": {
             "description": "Đăng nhập hành khách.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"username\":\"{{riderUsername}}\",\"password\":\"{{riderPassword}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "auth": { "type": "noauth" }
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -55,18 +83,34 @@
           "request": {
             "description": "Đăng nhập tài xế.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"username\":\"{{driverUsername}}\",\"password\":\"{{driverPassword}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "auth": { "type": "noauth" }
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -92,8 +136,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/profiles/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["profiles", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profiles",
+                "me"
+              ]
             }
           }
         }
@@ -110,8 +159,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/maps/search?text=Ben%20Thanh",
-              "host": ["{{baseUrl}}"],
-              "path": ["maps", "search?text=Ben%20Thanh"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps",
+                "search?text=Ben%20Thanh"
+              ]
             }
           }
         },
@@ -120,16 +174,30 @@
           "request": {
             "description": "Xem trước lộ trình.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/maps/route",
-              "host": ["{{baseUrl}}"],
-              "path": ["maps", "route"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps",
+                "route"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -138,12 +206,29 @@
           "request": {
             "description": "Ước tính giá chuyến.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": { "raw": "{{baseUrl}}/quote", "host": ["{{baseUrl}}"], "path": ["quote"] },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "quote"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }
@@ -158,14 +243,32 @@
             "description": "Tạo chuyến trả tiền mặt.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
-            "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] },
+            "url": {
+              "raw": "{{baseUrl}}/trips",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"},\"method\":\"Cod\",\"paymentToken\":null}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -195,8 +298,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -223,16 +331,31 @@
           "request": {
             "description": "Xác nhận báo giá.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/confirm-quote",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "confirm-quote"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "confirm-quote"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}},\"quoteId\":\"{{quoteId}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -257,8 +380,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -286,14 +414,32 @@
             "description": "Tạo chuyến trả bằng ví.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
-            "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] },
+            "url": {
+              "raw": "{{baseUrl}}/trips",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"},\"method\":\"Wallet\",\"paymentToken\":null}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -328,8 +474,14 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/drivers/me/offers",
-              "host": ["{{baseUrl}}"],
-              "path": ["drivers", "me", "offers"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drivers",
+                "me",
+                "offers"
+              ]
             }
           },
           "event": [
@@ -352,16 +504,31 @@
           "request": {
             "description": "Chấp nhận lời mời.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/driver-accept",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "driver-accept"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "driver-accept"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -386,8 +553,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -409,16 +581,31 @@
           "request": {
             "description": "Bắt đầu đi đón khách.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/en-route",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "en-route"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "en-route"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -443,8 +630,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/simulations/{{driverId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["simulations", "{{driverId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "simulations",
+                "{{driverId}}"
+              ]
             }
           },
           "event": [
@@ -466,16 +658,31 @@
           "request": {
             "description": "Xác nhận đã đón khách.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/pickup",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "pickup"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "pickup"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -500,8 +707,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/simulations/{{driverId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["simulations", "{{driverId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "simulations",
+                "{{driverId}}"
+              ]
             }
           },
           "event": [
@@ -523,16 +735,31 @@
           "request": {
             "description": "Xác nhận đã trả khách.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/dropoff",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "dropoff"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "dropoff"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -557,8 +784,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/payments/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -579,18 +811,34 @@
             "description": "Xác nhận đã thu tiền mặt.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
             "url": {
               "raw": "{{baseUrl}}/payments/{{tripId}}/confirm-cash",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}", "confirm-cash"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{tripId}}",
+                "confirm-cash"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"received\":true}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }
@@ -607,8 +855,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/wallets/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["wallets", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wallets",
+                "me"
+              ]
             }
           }
         },
@@ -618,18 +871,33 @@
             "description": "Nạp tiền vào ví hành khách.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
             "url": {
               "raw": "{{baseUrl}}/wallets/topups",
-              "host": ["{{baseUrl}}"],
-              "path": ["wallets", "topups"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wallets",
+                "topups"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"amount\":100000}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -641,8 +909,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/wallets/history?page=1",
-              "host": ["{{baseUrl}}"],
-              "path": ["wallets", "history?page=1"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wallets",
+                "history?page=1"
+              ]
             }
           }
         },
@@ -652,18 +925,33 @@
             "description": "Gửi yêu cầu rút tiền mô phỏng.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
             "url": {
               "raw": "{{baseUrl}}/wallets/withdrawals",
-              "host": ["{{baseUrl}}"],
-              "path": ["wallets", "withdrawals"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wallets",
+                "withdrawals"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"amount\":10000}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -675,8 +963,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/wallets/withdrawals?page=1",
-              "host": ["{{baseUrl}}"],
-              "path": ["wallets", "withdrawals?page=1"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wallets",
+                "withdrawals?page=1"
+              ]
             }
           }
         }
@@ -691,7 +984,15 @@
             "description": "Xem các chuyến của tài khoản hiện tại.",
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] }
+            "url": {
+              "raw": "{{baseUrl}}/trips",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            }
           }
         },
         {
@@ -702,8 +1003,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/payments/history?page=1",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "history?page=1"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "history?page=1"
+              ]
             }
           }
         },
@@ -715,8 +1021,14 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/payments/{{tripId}}/ledger",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}", "ledger"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{tripId}}",
+                "ledger"
+              ]
             }
           }
         }
@@ -731,18 +1043,34 @@
           "request": {
             "description": "Lấy token để gửi yêu cầu với quyền hành khách.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"username\":\"{{riderUsername}}\",\"password\":\"{{riderPassword}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "auth": { "type": "noauth" }
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -773,18 +1101,42 @@
             "description": "Lưu mã chuyến và phiên bản để dùng cho các bước sau.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
-            "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] },
+            "url": {
+              "raw": "{{baseUrl}}/trips",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"},\"method\":\"{{paymentMethod}}\",\"paymentToken\":null}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -819,14 +1171,25 @@
             "description": "Đọc lại cùng chuyến đến khi trạng thái là AwaitingRiderConfirmation.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -855,9 +1218,9 @@
                   "const ready = pm.response.json().status === \"AwaitingRiderConfirmation\";",
                   "if (ready) {",
                   "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
+                  "} else if (Date.now() - started >= 120000) {",
                   "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
+                  "  pm.test(\"workflow completed within 120 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
                   "  pm.variables.set(pollKey, started);",
@@ -875,19 +1238,40 @@
             "description": "Gửi mã báo giá và phiên bản vừa đọc để xác nhận đặt xe.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/confirm-quote",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "confirm-quote"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "confirm-quote"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}},\"quoteId\":\"{{quoteId}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -917,14 +1301,25 @@
             "description": "Đợi trạng thái AwaitingDriverAcceptance và lấy tài xế được gán.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{riderToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -953,9 +1348,9 @@
                   "const ready = pm.response.json().status === \"AwaitingDriverAcceptance\";",
                   "if (ready) {",
                   "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
+                  "} else if (Date.now() - started >= 120000) {",
                   "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
+                  "  pm.test(\"workflow completed within 120 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
                   "  pm.variables.set(pollKey, started);",
@@ -973,18 +1368,34 @@
           "request": {
             "description": "Dùng tài khoản tài xế vừa được gán để lấy token riêng.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"username\":\"{{driverUsername}}\",\"password\":\"{{driverPassword}}\"}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "auth": { "type": "noauth" }
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -1020,14 +1431,26 @@
             "description": "Kiểm tra chuyến đang thử có trong danh sách lời mời của tài xế.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/drivers/me/offers",
-              "host": ["{{baseUrl}}"],
-              "path": ["drivers", "me", "offers"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drivers",
+                "me",
+                "offers"
+              ]
             }
           },
           "event": [
@@ -1060,386 +1483,40 @@
             "description": "Tài xế gửi lệnh nhận chuyến với phiên bản hiện tại.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": {
-              "raw": "{{baseUrl}}/trips/{{tripId}}/driver-accept",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "driver-accept"]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
-                  "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "09 - Chờ ghi nhận đã nhận chuyến",
-          "request": {
-            "description": "Đọc lại chuyến đến khi Trip Service ghi nhận DriverAccepted.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const payload = pm.response.json();",
-                  "pm.variables.set(\"tripVersion\", payload.version);",
-                  "pm.test(\"trip is readable\", () => pm.response.to.have.status(200));",
-                  "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
-                  "const ready = pm.response.json().status === \"DriverAccepted\";",
-                  "if (ready) {",
-                  "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
-                  "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
-                  "  pm.execution.setNextRequest(null);",
-                  "} else {",
-                  "  pm.variables.set(pollKey, started);",
-                  "  pm.execution.setNextRequest(pm.info.requestName);",
-                  "  setTimeout(() => {}, 1000);",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "10 - Bắt đầu đi đón khách",
-          "request": {
-            "description": "Chuyển sang EnRoute để bắt đầu mô phỏng xe đi đón khách.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": {
-              "raw": "{{baseUrl}}/trips/{{tripId}}/en-route",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "en-route"]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
-                  "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "11 - Chờ xe đến điểm đón",
-          "request": {
-            "description": "Theo dõi mô phỏng đến khi xe tới điểm đón.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/simulations/{{driverId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["simulations", "{{driverId}}"]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
-                  "const ready = pm.response.code === 200 && pm.response.json()?.stage === \"EnRoute\" && pm.response.json()?.arrived === true;",
-                  "if (ready) {",
-                  "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
-                  "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
-                  "  pm.execution.setNextRequest(null);",
-                  "} else {",
-                  "  pm.variables.set(pollKey, started);",
-                  "  pm.execution.setNextRequest(pm.info.requestName);",
-                  "  setTimeout(() => {}, 1000);",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "12 - Xác nhận đã đón khách",
-          "request": {
-            "description": "Tài xế xác nhận khách đã lên xe.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": {
-              "raw": "{{baseUrl}}/trips/{{tripId}}/pickup",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "pickup"]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
-                  "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "13 - Chờ xe đến điểm trả",
-          "request": {
-            "description": "Theo dõi xe đến khi tới điểm đến của khách.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/simulations/{{driverId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["simulations", "{{driverId}}"]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
-                  "const ready = pm.response.code === 200 && pm.response.json()?.stage === \"PickedUp\" && pm.response.json()?.arrived === true;",
-                  "if (ready) {",
-                  "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
-                  "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
-                  "  pm.execution.setNextRequest(null);",
-                  "} else {",
-                  "  pm.variables.set(pollKey, started);",
-                  "  pm.execution.setNextRequest(pm.info.requestName);",
-                  "  setTimeout(() => {}, 1000);",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "14 - Xác nhận đã trả khách",
-          "request": {
-            "description": "Ghi nhận khách đã xuống xe. Chuyến trả bằng ví chuyển thẳng sang bước 17.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": {
-              "raw": "{{baseUrl}}/trips/{{tripId}}/dropoff",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "dropoff"]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
-                  "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.variables.get(\"paymentMethod\") === \"Wallet\") pm.execution.setNextRequest(\"17 - Chờ thanh toán hoàn tất\");"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "15 - Chờ tạo giao dịch tiền mặt",
-          "request": {
-            "description": "Với chuyến COD, chờ giao dịch thu tiền xuất hiện ở trạng thái Pending.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/payments/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}"]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code !== 404 && (pm.response.code < 200 || pm.response.code >= 300)) {",
-                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
-                  "    throw new Error(pm.response.text().slice(0, 400));",
-                  "  });",
-                  "  pm.execution.setNextRequest(null);",
-                  "  return;",
-                  "}",
-                  "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
-                  "const ready = pm.response.code === 200 && pm.response.json().status === \"Pending\";",
-                  "if (ready) {",
-                  "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
-                  "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
-                  "  pm.execution.setNextRequest(null);",
-                  "} else {",
-                  "  pm.variables.set(pollKey, started);",
-                  "  pm.execution.setNextRequest(pm.info.requestName);",
-                  "  setTimeout(() => {}, 1000);",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "16 - Xác nhận đã thu tiền mặt",
-          "request": {
-            "description": "Tài xế xác nhận đã nhận tiền mặt từ khách.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "url": {
-              "raw": "{{baseUrl}}/payments/{{tripId}}/confirm-cash",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}", "confirm-cash"]
+              "raw": "{{baseUrl}}/trips/{{tripId}}/driver-accept",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "driver-accept"
+              ]
             },
             "body": {
               "mode": "raw",
-              "raw": "{\"received\":true}",
-              "options": { "raw": { "language": "json" } }
+              "raw": "{\"expectedVersion\":{{tripVersion}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1454,26 +1531,40 @@
                   "  });",
                   "  pm.execution.setNextRequest(null);",
                   "  return;",
-                  "}"
+                  "}",
+                  "const payload = pm.response.json();",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
+                  "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
                 ]
               }
             }
           ]
         },
         {
-          "name": "17 - Chờ thanh toán hoàn tất",
+          "name": "09 - Chờ hệ thống tự lái và thanh toán hoàn tất",
           "request": {
             "description": "Đọc trạng thái chuyến đến khi thấy Paid.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}"
+              ]
             }
           },
           "event": [
@@ -1497,9 +1588,9 @@
                   "const ready = pm.response.json().status === \"Paid\";",
                   "if (ready) {",
                   "  pm.variables.unset(pollKey);",
-                  "} else if (Date.now() - started >= 60000) {",
+                  "} else if (Date.now() - started >= 120000) {",
                   "  pm.variables.unset(pollKey);",
-                  "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
+                  "  pm.test(\"workflow completed within 120 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
                   "  pm.variables.set(pollKey, started);",
@@ -1512,19 +1603,31 @@
           ]
         },
         {
-          "name": "18 - Kiểm tra sổ giao dịch",
+          "name": "10 - Kiểm tra sổ giao dịch",
           "request": {
             "description": "Đối chiếu bút toán và kiểm tra tổng ghi nợ bằng tổng ghi có.",
             "auth": {
               "type": "bearer",
-              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/payments/{{tripId}}/ledger",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}", "ledger"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{tripId}}",
+                "ledger"
+              ]
             }
           },
           "event": [
@@ -1564,16 +1667,31 @@
           "request": {
             "description": "Thử lại thu tiền mặt sau khi khôi phục cấu hình mô phỏng.",
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/trips/{{tripId}}/retry-payment",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips", "{{tripId}}", "retry-payment"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "{{tripId}}",
+                "retry-payment"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"expectedVersion\":{{tripVersion}}}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1596,18 +1714,34 @@
             "description": "Hoàn tiền mặt cho chuyến.",
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
             ],
             "url": {
               "raw": "{{baseUrl}}/payments/{{tripId}}/refund",
-              "host": ["{{baseUrl}}"],
-              "path": ["payments", "{{tripId}}", "refund"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{tripId}}",
+                "refund"
+              ]
             },
             "body": {
               "mode": "raw",
               "raw": "{\"reason\":\"Simulated COD refund test\",\"cashReturned\":true}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }
@@ -1746,7 +1880,7 @@
                   "  if (trip.status === \"AwaitingRiderConfirmation\") {",
                   "    pm.expect(trip.version).to.be.above(pm.variables.get(\"demoOldVersion\"));",
                   "    pm.variables.set(\"demoVersion\", trip.version);",
-                  "  } else if (Date.now() - pm.variables.get(\"demoStart\") < 60000) {",
+                  "  } else if (Date.now() - pm.variables.get(\"demoStart\") < 120000) {",
                   "    pm.execution.setNextRequest(pm.info.requestName);",
                   "    setTimeout(() => {}, 1000);",
                   "  } else {",

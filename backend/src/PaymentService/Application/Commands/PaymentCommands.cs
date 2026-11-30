@@ -86,11 +86,23 @@ public sealed class PaymentCommands(
             capture.Reason,
             request.DriverId
         );
-        if (request.Method == PaymentMethod.Cod)
+        if (request.Method == PaymentMethod.Cod && capture.Outcome != CaptureOutcome.Settled)
         {
             payment.AwaitCash(request.DriverId!, request.Attempt);
             if (capture.Outcome == CaptureOutcome.Declined)
                 payment.Decline(capture.Reason ?? "Local COD fixture declined.");
+        }
+        else if (
+            request.Method == PaymentMethod.Cod
+            && capture.Outcome == CaptureOutcome.Settled
+            && !string.IsNullOrWhiteSpace(request.DriverId)
+        )
+        {
+            AddJournal(
+                payment.Id,
+                "Charge",
+                Ledger.Charge(method.DebitAccount(request.DriverId), payment.Amount)
+            );
         }
         writer.Add(payment);
         await PublishResult(payment, ct);

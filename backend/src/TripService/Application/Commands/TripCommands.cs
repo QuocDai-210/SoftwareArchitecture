@@ -120,6 +120,18 @@ public sealed class TripCommands(
             return TripView.From(trip);
         }
         trip.ConfirmQuote(request.QuoteId, DateTimeOffset.UtcNow);
+        if (trip.ReservationId is not null && !string.IsNullOrWhiteSpace(trip.DriverId))
+        {
+            var reservation = await matching.Reserve(
+                new ReservationRequest(trip.Id, trip.ReservationId.Value, trip.DriverId),
+                trip.CorrelationId,
+                ct
+            );
+            if (reservation.Acquired)
+                trip.OfferDriver(reservation.ExpiresAt ?? DateTimeOffset.UtcNow.AddSeconds(60));
+            else
+                trip.DriverUnavailable("Driver reservation is no longer available.");
+        }
         await writer.Save(ct);
         return TripView.From(trip);
     }

@@ -94,6 +94,7 @@ services:
       Fixtures__RiderPassword: ${RIDER_PASSWORD:?Run scripts/setup.py}
       Fixtures__DriverPassword: ${DRIVER_PASSWORD:?Run scripts/setup.py}
       Simulation__AutoAcceptDrivers: ${SIMULATION_AUTO_ACCEPT_DRIVERS:-false}
+      Simulation__AutoDrive: ${SIMULATION_AUTO_DRIVE:-true}
       ConnectionStrings__Trip: Host=postgres;Database=TripDB;Username=trip;Password=${TRIP_DB_PASSWORD};GSS Encryption Mode=Disable
     healthcheck:
       test: [CMD, dotnet, TripService.dll, --health]
@@ -132,7 +133,7 @@ services:
     environment:
       <<: *api-env
       Payments__Provider: Cod
-      Payments__SimulationOutcome: ${PAYMENT_SIMULATION_OUTCOME:-Pending}
+      Payments__SimulationOutcome: ${PAYMENT_SIMULATION_OUTCOME:-Settled}
       Fixtures__Enabled: ${FIXTURES_ENABLED:-true}
       Wallets__WithdrawalOutcome: ${WALLET_WITHDRAWAL_OUTCOME:-Completed}
       ConnectionStrings__Payment: Host=postgres;Database=PayDB;Username=payment_app;Password=${PAY_DB_PASSWORD};GSS Encryption Mode=Disable

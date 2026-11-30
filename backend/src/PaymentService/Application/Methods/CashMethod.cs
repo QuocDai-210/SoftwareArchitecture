@@ -18,6 +18,7 @@ public sealed class CashMethod(PaymentSimulationSettings? simulation = null) : I
                 )
             ),
             "Timeout" => throw new TimeoutException("Local COD payment timeout fixture."),
+            "Settled" => Task.FromResult(new CaptureResult(CaptureOutcome.Settled)),
             null or "Pending" => Task.FromResult(new CaptureResult(CaptureOutcome.Pending)),
             _ => throw new InvalidOperationException("Unsupported local payment fixture."),
         };
