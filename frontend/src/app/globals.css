@@ -594,15 +594,16 @@ textarea.field {
 }
 .ride-sheet {
   position: absolute;
-  top: 24px;
-  left: 24px;
-  width: 376px;
-  max-height: calc(100% - 48px);
+  top: 16px;
+  left: 16px;
+  width: 392px;
+  max-height: calc(100% - 32px);
   display: flex;
   flex-direction: column;
   background: white;
   border: 1px solid #d7e6de;
   border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(15, 39, 34, 0.12);
   box-shadow: 0 12px 40px #183b351c;
   z-index: 20;
   overflow: hidden;
@@ -653,13 +654,13 @@ textarea.field {
   border-top: 1px solid var(--line);
 }
 .booking-form h1 {
-  margin-bottom: 20px;
-  font-size: 22px;
-  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  letter-spacing: -0.4px;
 }
 .booking-form form {
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 .booking-form form > * {
   margin-top: 0;
@@ -667,7 +668,7 @@ textarea.field {
 }
 .booking-stops {
   display: grid;
-  gap: 18px;
+  gap: 10px;
 }
 .booking-summary {
   display: flex;
@@ -773,18 +774,13 @@ textarea.field {
   z-index: 10;
   box-shadow: 0 4px 20px #163b2720;
 }
-.vehicle-marker {
+.vehicle-marker,
+.nearby-driver-marker {
   display: grid;
   place-items: center;
-  border: 2px solid white;
-  border-radius: 12px;
-  color: white;
-  background: var(--brand);
-  box-shadow: 0 2px 8px #183b3540;
-}
-.vehicle-marker svg {
-  width: 24px;
-  height: 24px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .leaflet-control-zoom {
   border: 0 !important;

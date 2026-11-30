@@ -6,9 +6,14 @@ export async function proxy(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path } = await params;
+  const isNearbyDrivers =
+    request.method === "GET" && path.length === 2 && path[0] === "drivers" && path[1] === "nearby";
   if (
     !path.length ||
-    !["trips", "payments", "wallets", "quote", "screens", "maps", "profiles"].includes(path[0]) ||
+    (!isNearbyDrivers &&
+      !["trips", "payments", "wallets", "quote", "screens", "maps", "profiles"].includes(
+        path[0],
+      )) ||
     path.some((p) => !/^[a-zA-Z0-9-]+$/.test(p))
   )
     return NextResponse.json({ detail: "Đường dẫn không hợp lệ." }, { status: 400 });

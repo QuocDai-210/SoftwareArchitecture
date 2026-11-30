@@ -57,6 +57,36 @@ public sealed class MongoDriverRepository(IMongoDatabase database)
         return new(driver.Id, driver.Name, Math.Round(meters));
     }
 
+    public async Task<IReadOnlyList<Point>> Nearby(
+        Point pickup,
+        double radiusMeters,
+        int limit,
+        CancellationToken ct
+    )
+    {
+        var now = DateTime.UtcNow;
+        var f = Builders<DriverDocument>.Filter;
+        var filter =
+            f.Near(
+                x => x.Location,
+                DriverDocument.Geo(pickup.Longitude, pickup.Latitude),
+                maxDistance: radiusMeters
+            )
+            & f.Eq(x => x.Available, true)
+            & f.Eq(x => x.Approved, true)
+            & f.Eq(x => x.Suspended, false)
+            & f.Eq(x => x.Busy, false)
+            & f.Gte(x => x.LastSeenAt, now.Subtract(MatchingPolicy.PositionLifetime))
+            & (f.Eq(x => x.ReservationId, null) | f.Lte(x => x.LeaseExpiresAt, now));
+        var docs = await Drivers.Find(filter).Limit(limit).ToListAsync(ct);
+        return docs.Select(d => new Point(
+                d.Location.Coordinates.Latitude,
+                d.Location.Coordinates.Longitude,
+                ""
+            ))
+            .ToList();
+    }
+
     public async Task<ReservationResult> Reserve(ReservationRequest request, CancellationToken ct)
     {
         var now = DateTime.UtcNow;

@@ -30,4 +30,18 @@ public sealed class DriverQueries(IDriverReader reader)
             d.Position.Longitude
         );
     }
+
+    public Task<IReadOnlyList<Point>> Nearby(
+        double latitude,
+        double longitude,
+        double? radiusMeters,
+        int? limit,
+        CancellationToken ct
+    )
+    {
+        var pickup = new Point(latitude, longitude, "");
+        var radius = Math.Clamp(radiusMeters ?? 3000, 200, 10000);
+        var take = Math.Clamp(limit ?? 15, 1, 25);
+        return reader.Nearby(pickup, radius, take, ct);
+    }
 }

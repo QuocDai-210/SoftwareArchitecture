@@ -83,4 +83,13 @@ export class HttpRideGateway implements RideGateway {
   async review(trip: Trip, rating: number, comment: string) {
     await api(`trips/${trip.id}/review`, { expectedVersion: trip.version, rating, comment });
   }
+  nearbyDrivers(latitude: number, longitude: number) {
+    const qs = new URLSearchParams({
+      latitude: String(latitude),
+      longitude: String(longitude),
+      radiusMeters: "3000",
+      limit: "15",
+    });
+    return api<Point[]>(`drivers/nearby?${qs.toString()}`);
+  }
 }

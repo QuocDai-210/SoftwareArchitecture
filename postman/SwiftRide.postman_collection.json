@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "SwiftRide Local Simulation",
-    "description": "Local HCMC ride simulation. Rider and Driver only; wallet and withdrawals are internal simulations.",
+    "description": "Mô phỏng đặt xe tại TP.HCM với hai vai trò hành khách và tài xế. Ví và rút tiền được mô phỏng trong hệ thống.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -14,11 +14,12 @@
   ],
   "item": [
     {
-      "name": "1 - Auth",
+      "name": "1 - Đăng nhập và hồ sơ",
       "item": [
         {
-          "name": "Login rider",
+          "name": "Đăng nhập hành khách",
           "request": {
+            "description": "Đăng nhập hành khách.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -50,8 +51,9 @@
           ]
         },
         {
-          "name": "Login driver",
+          "name": "Đăng nhập tài xế",
           "request": {
+            "description": "Đăng nhập tài xế.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -83,8 +85,9 @@
           ]
         },
         {
-          "name": "Rider profile and seeded pickup",
+          "name": "Xem hồ sơ và điểm đón có sẵn",
           "request": {
+            "description": "Xem hồ sơ và điểm đón có sẵn.",
             "method": "GET",
             "header": [],
             "url": {
@@ -97,11 +100,12 @@
       ]
     },
     {
-      "name": "2 - Maps and quote",
+      "name": "2 - Bản đồ và báo giá",
       "item": [
         {
-          "name": "Search address",
+          "name": "Tìm địa chỉ",
           "request": {
+            "description": "Tìm địa chỉ.",
             "method": "GET",
             "header": [],
             "url": {
@@ -112,8 +116,9 @@
           }
         },
         {
-          "name": "Preview route",
+          "name": "Xem trước lộ trình",
           "request": {
+            "description": "Xem trước lộ trình.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -129,8 +134,9 @@
           }
         },
         {
-          "name": "Preview price",
+          "name": "Ước tính giá chuyến",
           "request": {
+            "description": "Ước tính giá chuyến.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": { "raw": "{{baseUrl}}/quote", "host": ["{{baseUrl}}"], "path": ["quote"] },
@@ -144,11 +150,12 @@
       ]
     },
     {
-      "name": "3 - Rider trip",
+      "name": "3 - Hành khách đặt xe",
       "item": [
         {
-          "name": "Create COD trip",
+          "name": "Tạo chuyến trả tiền mặt",
           "request": {
+            "description": "Tạo chuyến trả tiền mặt.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -181,8 +188,9 @@
           ]
         },
         {
-          "name": "Read trip (repeat until quote appears)",
+          "name": "Đọc chuyến đến khi có báo giá",
           "request": {
+            "description": "Đọc chuyến đến khi có báo giá.",
             "method": "GET",
             "header": [],
             "url": {
@@ -211,8 +219,9 @@
           ]
         },
         {
-          "name": "Confirm quote",
+          "name": "Xác nhận báo giá",
           "request": {
+            "description": "Xác nhận báo giá.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -241,8 +250,9 @@
           ]
         },
         {
-          "name": "Wait for driver offer (repeat until AwaitingDriverAcceptance)",
+          "name": "Chờ lời mời được gửi đến tài xế",
           "request": {
+            "description": "Chờ lời mời được gửi đến tài xế.",
             "method": "GET",
             "header": [],
             "url": {
@@ -271,8 +281,9 @@
           ]
         },
         {
-          "name": "Create wallet trip",
+          "name": "Tạo chuyến trả bằng ví",
           "request": {
+            "description": "Tạo chuyến trả bằng ví.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -307,11 +318,12 @@
       ]
     },
     {
-      "name": "4 - Driver actions",
+      "name": "4 - Tài xế thực hiện chuyến",
       "item": [
         {
-          "name": "Driver offers (repeat until offer appears)",
+          "name": "Xem các lời mời nhận chuyến",
           "request": {
+            "description": "Xem các lời mời nhận chuyến.",
             "method": "GET",
             "header": [],
             "url": {
@@ -336,8 +348,9 @@
           ]
         },
         {
-          "name": "Accept offer",
+          "name": "Chấp nhận lời mời",
           "request": {
+            "description": "Chấp nhận lời mời.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -366,8 +379,9 @@
           ]
         },
         {
-          "name": "Wait for acceptance (repeat until DriverAccepted)",
+          "name": "Chờ ghi nhận tài xế đã nhận chuyến",
           "request": {
+            "description": "Chờ ghi nhận tài xế đã nhận chuyến.",
             "method": "GET",
             "header": [],
             "url": {
@@ -391,8 +405,9 @@
           ]
         },
         {
-          "name": "Start ride",
+          "name": "Bắt đầu đi đón khách",
           "request": {
+            "description": "Bắt đầu đi đón khách.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -421,8 +436,9 @@
           ]
         },
         {
-          "name": "Wait for pickup arrival (repeat until arrived is true)",
+          "name": "Chờ xe đến điểm đón",
           "request": {
+            "description": "Chờ xe đến điểm đón.",
             "method": "GET",
             "header": [],
             "url": {
@@ -446,8 +462,9 @@
           ]
         },
         {
-          "name": "Arrive and pick up",
+          "name": "Xác nhận đã đón khách",
           "request": {
+            "description": "Xác nhận đã đón khách.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -476,8 +493,9 @@
           ]
         },
         {
-          "name": "Wait for destination arrival (repeat until arrived is true)",
+          "name": "Chờ xe đến điểm trả",
           "request": {
+            "description": "Chờ xe đến điểm trả.",
             "method": "GET",
             "header": [],
             "url": {
@@ -501,8 +519,9 @@
           ]
         },
         {
-          "name": "Drop off rider",
+          "name": "Xác nhận đã trả khách",
           "request": {
+            "description": "Xác nhận đã trả khách.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -531,8 +550,9 @@
           ]
         },
         {
-          "name": "Wait for COD payment record (repeat until status is Pending)",
+          "name": "Chờ tạo giao dịch tiền mặt",
           "request": {
+            "description": "Chờ tạo giao dịch tiền mặt.",
             "method": "GET",
             "header": [],
             "url": {
@@ -554,8 +574,9 @@
           ]
         },
         {
-          "name": "Confirm COD cash received",
+          "name": "Xác nhận đã thu tiền mặt",
           "request": {
+            "description": "Xác nhận đã thu tiền mặt.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -576,11 +597,12 @@
       ]
     },
     {
-      "name": "5 - Wallet (simulated)",
+      "name": "5 - Ví mô phỏng",
       "item": [
         {
-          "name": "Wallet balance",
+          "name": "Xem số dư ví",
           "request": {
+            "description": "Xem số dư ví.",
             "method": "GET",
             "header": [],
             "url": {
@@ -591,8 +613,9 @@
           }
         },
         {
-          "name": "Top up Rider wallet",
+          "name": "Nạp tiền vào ví hành khách",
           "request": {
+            "description": "Nạp tiền vào ví hành khách.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -611,8 +634,9 @@
           }
         },
         {
-          "name": "Wallet ledger history",
+          "name": "Xem lịch sử ghi sổ ví",
           "request": {
+            "description": "Xem lịch sử ghi sổ ví.",
             "method": "GET",
             "header": [],
             "url": {
@@ -623,8 +647,9 @@
           }
         },
         {
-          "name": "Request simulated withdrawal",
+          "name": "Gửi yêu cầu rút tiền mô phỏng",
           "request": {
+            "description": "Gửi yêu cầu rút tiền mô phỏng.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -643,8 +668,9 @@
           }
         },
         {
-          "name": "Withdrawal history (worker completes automatically)",
+          "name": "Xem lịch sử rút tiền sau khi hệ thống xử lý",
           "request": {
+            "description": "Xem lịch sử rút tiền sau khi hệ thống xử lý.",
             "method": "GET",
             "header": [],
             "url": {
@@ -657,19 +683,21 @@
       ]
     },
     {
-      "name": "6 - Read and reconcile",
+      "name": "6 - Tra cứu và đối soát",
       "item": [
         {
-          "name": "Get own trips",
+          "name": "Xem các chuyến của tài khoản hiện tại",
           "request": {
+            "description": "Xem các chuyến của tài khoản hiện tại.",
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] }
           }
         },
         {
-          "name": "Get payment history",
+          "name": "Xem lịch sử thanh toán",
           "request": {
+            "description": "Xem lịch sử thanh toán.",
             "method": "GET",
             "header": [],
             "url": {
@@ -680,8 +708,9 @@
           }
         },
         {
-          "name": "Get payment ledger for trip",
+          "name": "Xem bút toán của chuyến",
           "request": {
+            "description": "Xem bút toán của chuyến.",
             "method": "GET",
             "header": [],
             "url": {
@@ -694,12 +723,13 @@
       ]
     },
     {
-      "name": "7 - Sequential ride runner",
-      "description": "Run this folder only with AutoAcceptDrivers=false. paymentMethod is Wallet or Cod. Polling is bounded to 60 seconds per step. Uses retained demo data.",
+      "name": "7 - Chạy trọn một chuyến xe",
+      "description": "Chạy riêng thư mục với AutoAcceptDrivers=false. Chọn Cod (tiền mặt) hoặc Wallet (ví). Mỗi bước chờ tối đa 60 giây.",
       "item": [
         {
-          "name": "[Runner] Login Rider",
+          "name": "01 - Đăng nhập hành khách",
           "request": {
+            "description": "Lấy token để gửi yêu cầu với quyền hành khách.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -720,11 +750,17 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "Object.keys(pm.collectionVariables.toObject()).filter(k => k.startsWith(\"poll:\")).forEach(k => pm.collectionVariables.unset(k));",
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"riderToken\", payload.accessToken);",
-                  "pm.environment.set(\"activeToken\", payload.accessToken);",
-                  "pm.environment.set(\"riderId\", payload.user.id);",
+                  "pm.variables.set(\"riderToken\", payload.accessToken);",
+                  "pm.variables.set(\"activeToken\", payload.accessToken);",
+                  "pm.variables.set(\"riderId\", payload.user.id);",
                   "pm.test(\"login rider succeeds\", () => pm.response.to.have.status(200));"
                 ]
               }
@@ -732,8 +768,13 @@
           ]
         },
         {
-          "name": "[Runner] Create trip",
+          "name": "02 - Tạo chuyến mới",
           "request": {
+            "description": "Lưu mã chuyến và phiên bản để dùng cho các bước sau.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -752,13 +793,20 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"tripId\", payload.id);",
-                  "pm.environment.set(\"tripVersion\", payload.version);",
+                  "pm.variables.set(\"tripId\", payload.id);",
+                  "pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"trip created\", () => pm.expect(payload.id).to.be.ok);",
                   "if (payload.driverId) {",
                   "  const n = Number(payload.driverId.slice(-12));",
-                  "  pm.environment.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
+                  "  pm.variables.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
                   "}"
                 ]
               }
@@ -766,8 +814,13 @@
           ]
         },
         {
-          "name": "[Runner] Wait for quote",
+          "name": "03 - Chờ báo giá",
           "request": {
+            "description": "Đọc lại cùng chuyến đến khi trạng thái là AwaitingRiderConfirmation.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -782,25 +835,32 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"tripVersion\", payload.version);",
-                  "if (payload.quote) pm.environment.set(\"quoteId\", payload.quote.id);",
+                  "pm.variables.set(\"tripVersion\", payload.version);",
+                  "if (payload.quote) pm.variables.set(\"quoteId\", payload.quote.id);",
                   "pm.test(\"trip is readable\", () => pm.response.to.have.status(200));",
                   "if (payload.driverId) {",
                   "  const n = Number(payload.driverId.slice(-12));",
-                  "  pm.environment.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
+                  "  pm.variables.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
                   "}",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.json().status === \"AwaitingRiderConfirmation\";",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -810,8 +870,13 @@
           ]
         },
         {
-          "name": "[Runner] Confirm quote",
+          "name": "04 - Xác nhận báo giá",
           "request": {
+            "description": "Gửi mã báo giá và phiên bản vừa đọc để xác nhận đặt xe.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -831,8 +896,15 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.environment.set(\"tripVersion\", payload.version);",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
                 ]
               }
@@ -840,8 +912,13 @@
           ]
         },
         {
-          "name": "[Runner] Wait for offer",
+          "name": "05 - Chờ hệ thống mời tài xế",
           "request": {
+            "description": "Đợi trạng thái AwaitingDriverAcceptance và lấy tài xế được gán.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{riderToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -856,36 +933,45 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"tripVersion\", payload.version);",
-                  "if (payload.quote) pm.environment.set(\"quoteId\", payload.quote.id);",
+                  "pm.variables.set(\"tripVersion\", payload.version);",
+                  "if (payload.quote) pm.variables.set(\"quoteId\", payload.quote.id);",
                   "if (payload.driverId) {",
                   "  const n = Number(payload.driverId.slice(-12));",
-                  "  pm.environment.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
+                  "  pm.variables.set(\"driverUsername\", `driver${String(n).padStart(4, \"0\")}`);",
                   "}",
                   "pm.test(\"trip state is available\", () => pm.response.to.have.status(200));",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.json().status === \"AwaitingDriverAcceptance\";",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
-                  "}"
+                  "}",
+                  "if (ready) pm.variables.set(\"assignedDriverId\", payload.driverId);"
                 ]
               }
             }
           ]
         },
         {
-          "name": "[Runner] Login assigned Driver",
+          "name": "06 - Đăng nhập đúng tài xế được mời",
           "request": {
+            "description": "Dùng tài khoản tài xế vừa được gán để lấy token riêng.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -906,10 +992,22 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"driverToken\", payload.accessToken);",
-                  "pm.environment.set(\"activeToken\", payload.accessToken);",
-                  "pm.environment.set(\"driverId\", payload.user.id);",
+                  "if (payload.user.id !== pm.variables.get(\"assignedDriverId\")) {",
+                  "  pm.test(\"logged in as assigned driver\", () => pm.expect.fail(\"Driver ID mismatch\"));",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
+                  "pm.variables.set(\"driverToken\", payload.accessToken);",
+                  "pm.variables.set(\"activeToken\", payload.accessToken);",
+                  "pm.variables.set(\"driverId\", payload.user.id);",
                   "pm.test(\"login driver succeeds\", () => pm.response.to.have.status(200));"
                 ]
               }
@@ -917,8 +1015,13 @@
           ]
         },
         {
-          "name": "[Runner] Read offers",
+          "name": "07 - Xem lời mời của tài xế",
           "request": {
+            "description": "Kiểm tra chuyến đang thử có trong danh sách lời mời của tài xế.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -933,18 +1036,32 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const response = pm.response.json();",
-                  "const trip = response.find(x => x.id === pm.environment.get(\"tripId\"));",
+                  "const trip = response.find(x => x.id === pm.variables.get(\"tripId\"));",
                   "pm.test(\"offers endpoint is available\", () => pm.response.to.have.status(200));",
-                  "if (trip) pm.environment.set(\"tripVersion\", trip.version);"
+                  "if (trip) pm.variables.set(\"tripVersion\", trip.version);",
+                  "pm.test(\"assigned driver has this trip\", () => pm.expect(trip).to.exist);",
+                  "if (!trip) pm.execution.setNextRequest(null);"
                 ]
               }
             }
           ]
         },
         {
-          "name": "[Runner] Accept offer",
+          "name": "08 - Chấp nhận chuyến",
           "request": {
+            "description": "Tài xế gửi lệnh nhận chuyến với phiên bản hiện tại.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -964,8 +1081,15 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.environment.set(\"tripVersion\", payload.version);",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
                 ]
               }
@@ -973,8 +1097,13 @@
           ]
         },
         {
-          "name": "[Runner] Wait for acceptance",
+          "name": "09 - Chờ ghi nhận đã nhận chuyến",
           "request": {
+            "description": "Đọc lại chuyến đến khi Trip Service ghi nhận DriverAccepted.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -989,20 +1118,27 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"tripVersion\", payload.version);",
+                  "pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"trip is readable\", () => pm.response.to.have.status(200));",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.json().status === \"DriverAccepted\";",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -1012,8 +1148,13 @@
           ]
         },
         {
-          "name": "[Runner] Start pickup route",
+          "name": "10 - Bắt đầu đi đón khách",
           "request": {
+            "description": "Chuyển sang EnRoute để bắt đầu mô phỏng xe đi đón khách.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -1033,8 +1174,15 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.environment.set(\"tripVersion\", payload.version);",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
                 ]
               }
@@ -1042,8 +1190,13 @@
           ]
         },
         {
-          "name": "[Runner] Wait for pickup arrival",
+          "name": "11 - Chờ xe đến điểm đón",
           "request": {
+            "description": "Theo dõi mô phỏng đến khi xe tới điểm đón.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1058,17 +1211,24 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.code === 200 && pm.response.json()?.stage === \"EnRoute\" && pm.response.json()?.arrived === true;",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -1078,8 +1238,13 @@
           ]
         },
         {
-          "name": "[Runner] Pick up",
+          "name": "12 - Xác nhận đã đón khách",
           "request": {
+            "description": "Tài xế xác nhận khách đã lên xe.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -1099,8 +1264,15 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.environment.set(\"tripVersion\", payload.version);",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
                 ]
               }
@@ -1108,8 +1280,13 @@
           ]
         },
         {
-          "name": "[Runner] Wait for destination arrival",
+          "name": "13 - Chờ xe đến điểm trả",
           "request": {
+            "description": "Theo dõi xe đến khi tới điểm đến của khách.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1124,17 +1301,24 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.code === 200 && pm.response.json()?.stage === \"PickedUp\" && pm.response.json()?.arrived === true;",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -1144,8 +1328,13 @@
           ]
         },
         {
-          "name": "[Runner] Drop off",
+          "name": "14 - Xác nhận đã trả khách",
           "request": {
+            "description": "Ghi nhận khách đã xuống xe. Chuyến trả bằng ví chuyển thẳng sang bước 17.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -1165,18 +1354,30 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "if (payload.version !== undefined) pm.environment.set(\"tripVersion\", payload.version);",
+                  "if (payload.version !== undefined) pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"request succeeded\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.variables.get(\"paymentMethod\") === \"Wallet\") pm.execution.setNextRequest(\"[Runner] Wait for payment settlement\");"
+                  "if (pm.variables.get(\"paymentMethod\") === \"Wallet\") pm.execution.setNextRequest(\"17 - Chờ thanh toán hoàn tất\");"
                 ]
               }
             }
           ]
         },
         {
-          "name": "[Runner] Wait for COD record",
+          "name": "15 - Chờ tạo giao dịch tiền mặt",
           "request": {
+            "description": "Với chuyến COD, chờ giao dịch thu tiền xuất hiện ở trạng thái Pending.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1191,17 +1392,24 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code !== 404 && (pm.response.code < 200 || pm.response.code >= 300)) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.code === 200 && pm.response.json().status === \"Pending\";",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -1211,8 +1419,13 @@
           ]
         },
         {
-          "name": "[Runner] Confirm COD",
+          "name": "16 - Xác nhận đã thu tiền mặt",
           "request": {
+            "description": "Tài xế xác nhận đã nhận tiền mặt từ khách.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -1228,11 +1441,33 @@
               "raw": "{\"received\":true}",
               "options": { "raw": { "language": "json" } }
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "[Runner] Wait for payment settlement",
+          "name": "17 - Chờ thanh toán hoàn tất",
           "request": {
+            "description": "Đọc trạng thái chuyến đến khi thấy Paid.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1247,20 +1482,27 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "const payload = pm.response.json();",
-                  "pm.environment.set(\"tripVersion\", payload.version);",
+                  "pm.variables.set(\"tripVersion\", payload.version);",
                   "pm.test(\"trip is readable\", () => pm.response.to.have.status(200));",
                   "const pollKey = \"poll:\" + pm.info.requestName;",
-                  "const started = Number(pm.collectionVariables.get(pollKey) || Date.now());",
+                  "const started = Number(pm.variables.get(pollKey) || Date.now());",
                   "const ready = pm.response.json().status === \"Paid\";",
                   "if (ready) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "} else if (Date.now() - started >= 60000) {",
-                  "  pm.collectionVariables.unset(pollKey);",
+                  "  pm.variables.unset(pollKey);",
                   "  pm.test(\"workflow completed within 60 seconds\", () => { throw new Error(\"Timeout: \" + pm.response.text().slice(0, 400)); });",
                   "  pm.execution.setNextRequest(null);",
                   "} else {",
-                  "  pm.collectionVariables.set(pollKey, started);",
+                  "  pm.variables.set(pollKey, started);",
                   "  pm.execution.setNextRequest(pm.info.requestName);",
                   "  setTimeout(() => {}, 1000);",
                   "}"
@@ -1270,8 +1512,13 @@
           ]
         },
         {
-          "name": "[Runner] Read ledger",
+          "name": "18 - Kiểm tra sổ giao dịch",
           "request": {
+            "description": "Đối chiếu bút toán và kiểm tra tổng ghi nợ bằng tổng ghi có.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{driverToken}}", "type": "string" }]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1286,6 +1533,13 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) {",
+                  "  pm.test(pm.info.requestName + \" HTTP \" + pm.response.code, () => {",
+                  "    throw new Error(pm.response.text().slice(0, 400));",
+                  "  });",
+                  "  pm.execution.setNextRequest(null);",
+                  "  return;",
+                  "}",
                   "pm.test(\"ledger is readable\", () => pm.response.to.have.status(200));",
                   "const journals = pm.response.json();",
                   "pm.test(\"settlement has a journal\", () => pm.expect(journals.length).to.be.above(0));",
@@ -1302,12 +1556,13 @@
       ]
     },
     {
-      "name": "8 - Recovery toolbox",
-      "description": "Manual recovery actions. Log in as the assigned Driver and refresh tripVersion first.",
+      "name": "8 - Khôi phục thanh toán",
+      "description": "Đăng nhập bằng tài xế được gán và cập nhật tripVersion trước khi chạy thao tác khôi phục.",
       "item": [
         {
-          "name": "Retry COD after restoring normal fixture (assigned Driver only)",
+          "name": "Thử lại thu tiền mặt sau khi khôi phục cấu hình mô phỏng",
           "request": {
+            "description": "Thử lại thu tiền mặt sau khi khôi phục cấu hình mô phỏng.",
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "url": {
@@ -1336,8 +1591,9 @@
           ]
         },
         {
-          "name": "Refund COD (assigned Driver only)",
+          "name": "Hoàn tiền mặt cho chuyến",
           "request": {
+            "description": "Hoàn tiền mặt cho chuyến.",
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
@@ -1354,6 +1610,290 @@
               "options": { "raw": { "language": "json" } }
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "9 - Kiểm thử hủy chuyến",
+      "item": [
+        {
+          "name": "01 - Đăng nhập hành khách",
+          "request": {
+            "description": "Đăng nhập hành khách.",
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{riderUsername}}\",\"password\":\"{{riderPassword}}\"}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"01 - Đăng nhập hành khách\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.variables.set(\"activeToken\", pm.response.json().accessToken);",
+                  "  pm.variables.set(\"demoBookingKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Tạo chuyến trả tiền mặt",
+          "request": {
+            "description": "Tạo chuyến trả tiền mặt.",
+            "method": "POST",
+            "url": "{{baseUrl}}/trips",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{demoBookingKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"},\"method\":\"Cod\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"02 - Tạo chuyến trả tiền mặt\", () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  pm.variables.set(\"demoTripId\", pm.response.json().id);",
+                  "  pm.variables.set(\"demoOldVersion\", pm.response.json().version);",
+                  "  pm.variables.set(\"demoStart\", Date.now());",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Gửi lại cùng yêu cầu đặt xe",
+          "request": {
+            "description": "Gửi lại cùng yêu cầu đặt xe.",
+            "method": "POST",
+            "url": "{{baseUrl}}/trips",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{demoBookingKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup\":{\"latitude\":10.7769,\"longitude\":106.7009,\"label\":\"Pickup\"},\"destination\":{\"latitude\":10.7599,\"longitude\":106.6822,\"label\":\"Destination\"},\"method\":\"Cod\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"03 - Gửi lại cùng yêu cầu đặt xe\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().id).to.equal(pm.variables.get(\"demoTripId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Chờ báo giá mới",
+          "request": {
+            "description": "Chờ báo giá mới.",
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/{{demoTripId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"04 - Chờ báo giá mới\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const trip = pm.response.json();",
+                  "  if (trip.status === \"AwaitingRiderConfirmation\") {",
+                  "    pm.expect(trip.version).to.be.above(pm.variables.get(\"demoOldVersion\"));",
+                  "    pm.variables.set(\"demoVersion\", trip.version);",
+                  "  } else if (Date.now() - pm.variables.get(\"demoStart\") < 60000) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "    setTimeout(() => {}, 1000);",
+                  "  } else {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Quote timeout: \" + trip.status);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Thử hủy bằng phiên bản cũ",
+          "request": {
+            "description": "Thử hủy bằng phiên bản cũ.",
+            "method": "POST",
+            "url": "{{baseUrl}}/trips/{{demoTripId}}/cancel",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"expectedVersion\":{{demoOldVersion}},\"reason\":\"Demo Trip Service\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"05 - Thử hủy bằng phiên bản cũ\", () => {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"Chuyến vừa thay đổi\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Kiểm tra chuyến vẫn chờ xác nhận giá",
+          "request": {
+            "description": "Kiểm tra chuyến vẫn chờ xác nhận giá.",
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/{{demoTripId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"06 - Kiểm tra chuyến vẫn chờ xác nhận giá\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.equal(\"AwaitingRiderConfirmation\");",
+                  "  pm.expect(pm.response.json().version).to.equal(pm.variables.get(\"demoVersion\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Hủy bằng phiên bản hiện tại",
+          "request": {
+            "description": "Hủy bằng phiên bản hiện tại.",
+            "method": "POST",
+            "url": "{{baseUrl}}/trips/{{demoTripId}}/cancel",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"expectedVersion\":{{demoVersion}},\"reason\":\"Demo Trip Service\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"07 - Hủy bằng phiên bản hiện tại\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.equal(\"Cancelled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Kiểm tra lịch sử đã ghi nhận hủy",
+          "request": {
+            "description": "Kiểm tra lịch sử đã ghi nhận hủy.",
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/{{demoTripId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"08 - Kiểm tra lịch sử đã ghi nhận hủy\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const trip = pm.response.json();",
+                  "  pm.expect(trip.id).to.equal(pm.variables.get(\"demoTripId\"));",
+                  "  pm.expect(trip.history[trip.history.length - 1].status).to.equal(\"Cancelled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 - Kiểm tra chuyến chưa phát sinh thanh toán",
+          "request": {
+            "description": "Kiểm tra chuyến chưa phát sinh thanh toán.",
+            "method": "GET",
+            "url": "{{baseUrl}}/payments/{{demoTripId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"09 - Kiểm tra chuyến chưa phát sinh thanh toán\", () => {",
+                  "  pm.response.to.have.status(404);",
+                  "  pm.expect(pm.response.json().detail).to.equal(\"Chưa có giao dịch.\");",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

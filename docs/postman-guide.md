@@ -1,129 +1,130 @@
-# Postman guide
+# Hướng dẫn kiểm thử bằng Postman
 
-Import `SwiftRide.postman_collection.json` and `SwiftRide.local.postman_environment.json` from
-`postman/`. Select the `SwiftRide Local` environment and replace the two password placeholders using
-`RIDER_PASSWORD` and `DRIVER_PASSWORD` from the local `.env`. Do not save real passwords in a shared
-export or commit them.
+Nhập `SwiftRide.postman_collection.json` và `SwiftRide.local.postman_environment.json` từ thư mục
+`postman/`. Chọn môi trường `SwiftRide Local`, rồi thay hai giá trị mật khẩu mẫu bằng
+`RIDER_PASSWORD` và `DRIVER_PASSWORD` trong file `.env` trên máy. Không lưu mật khẩu thật vào bản
+export dùng chung hoặc commit lên Git.
 
-Base URL: `http://localhost:8080`.
+Địa chỉ API gốc: `http://localhost:8080`.
 
-## Collection Runner
+## Chạy luồng tự động bằng Collection Runner
 
-Run only the folder **7 - Sequential ride runner**. Set the collection variable `paymentMethod`
-to `Wallet` or `Cod` and select an idle Rider in the environment. The folder logs in the matched
-Driver automatically and polls quote, offer, acceptance, arrival, and payment with a one-second
-interval and a 60-second limit per step. Keep `SIMULATION_AUTO_ACCEPT_DRIVERS=false` for this runner.
-Do not run all folders at once: folders 1-6 are a manual request toolbox and contain alternate flows.
+Chỉ chạy thư mục **7 - Sequential ride runner**. Đặt biến `paymentMethod` của collection thành
+`Wallet` hoặc `Cod`; trong environment, chọn Rider đang không có chuyến hoạt động. Runner tự đăng
+nhập Driver được ghép, kiểm tra lặp báo giá, lời mời, nhận chuyến, đến nơi và thanh toán. Mỗi lần
+kiểm tra cách nhau một giây; mỗi bước chờ tối đa 60 giây. Đặt
+`SIMULATION_AUTO_ACCEPT_DRIVERS=false` khi chạy Runner. Không chạy toàn bộ collection cùng lúc:
+các thư mục 1–6 là bộ request thao tác thủ công, gồm những luồng thay thế nhau.
 
-## Rider and Driver sequence
+## Thao tác Rider và Driver bằng request riêng
 
-1. Send **Login rider**. The response script stores `riderToken` and makes it the active bearer token.
-2. Request a map quote, then **Create COD trip** or **Create wallet trip**. The collection stores the
-   trip ID and derives the corresponding seeded Driver username from the matched Driver ID.
-3. Repeat **Read trip** until the trip has a live quote. Send **Confirm quote** using the current
-   version and quote ID.
-4. Send **Login driver** with the derived `driverUsername`, then repeat **Driver offers** until the
-   trip appears. Accept the offer and send the ride steps in order. Each response updates the trip
-   version for the next command.
-5. For COD, confirm cash received after dropoff. For Wallet, Payment settles the hold and credits the
-   Driver wallet automatically. Log in as Rider again before Rider-only wallet requests.
-6. Top up, request a simulated withdrawal, wait briefly for the worker, then refresh withdrawal
-   history and wallet balance.
+1. Gửi **Login rider**. Script của response lưu `riderToken` và đặt token đó làm bearer token
+   đang dùng.
+2. Lấy báo giá tuyến đường, rồi gửi **Create COD trip** hoặc **Create wallet trip**. Collection lưu
+   ID chuyến và suy ra username của Driver đã seed từ ID Driver được ghép.
+3. Gửi lại **Read trip** cho đến khi chuyến có báo giá còn hiệu lực. Gửi **Confirm quote** với
+   phiên bản và quote ID hiện tại.
+4. Gửi **Login driver** bằng `driverUsername` đã xác định. Gửi lại **Driver offers** đến khi thấy
+   chuyến, nhận lời mời rồi thực hiện các bước hành trình theo thứ tự. Mỗi response cập nhật
+   phiên bản chuyến cho lệnh tiếp theo.
+5. Với COD, xác nhận đã thu tiền mặt sau khi trả khách. Với Wallet, Payment tự quyết toán khoản
+   giữ và cộng tiền vào ví Driver. Trước các request ví chỉ dành cho Rider, đăng nhập Rider lại.
+6. Nạp ví, gửi yêu cầu rút mô phỏng, chờ worker xử lý một lúc rồi tải lại lịch sử rút và số dư ví.
 
-Use each request's generated `Idempotency-Key`; reuse it only when retrying that same request body.
-The collection does not expose internal service routes. Stale versions, ownership violations, and
-insufficient balances should fail without applying the operation.
+Mỗi request tạo `Idempotency-Key` riêng; chỉ dùng lại key khi thử gửi lại chính request có cùng
+nội dung. Collection không mở các route nội bộ của service. Phiên bản cũ, thao tác sai chủ sở hữu
+hoặc số dư không đủ phải bị từ chối và không làm thay đổi dữ liệu nghiệp vụ.
 
-## Automated API smoke test
+## Kiểm tra nhanh API bằng script
 
-With the stack running, execute these commands sequentially from the repository root:
+Khi hệ thống đang chạy, thực hiện lần lượt từ thư mục gốc dự án:
 
 ```powershell
 py -3 scripts/check-simulation.py --rider rider098 --method Wallet
 py -3 scripts/check-simulation.py --rider rider097 --method Cod
 ```
 
-These tests create retained demo trips, use the assigned Driver's seeded account, wait for simulated
-arrival, and verify the final Rider and Driver balances. Wallet trips spend the quoted demo amount;
-COD must not credit the Driver wallet. Each polling step times out after 60 seconds. Use an idle
-Rider with sufficient balance; no database or volume is reset. This smoke test supplements Postman;
-it is not evidence that concurrency or broker recovery scenarios have passed.
+Các lệnh này tạo chuyến demo được giữ lại, dùng tài khoản seed của Driver được ghép, chờ xe mô
+phỏng đến nơi và kiểm tra số dư cuối của Rider và Driver. Chuyến ví dùng đúng giá demo trên quote;
+COD không được cộng tiền vào ví Driver. Mỗi bước chờ tối đa 60 giây. Chọn Rider không có chuyến
+đang chạy và đủ số dư. Script không reset database hoặc volume. Kiểm tra nhanh này bổ sung cho
+Postman; kết quả đạt không chứng minh đã vượt qua ca đồng thời hoặc phục hồi broker.
 
-For automatic acceptance in a demonstration, set `SIMULATION_AUTO_ACCEPT_DRIVERS=true` in `.env`
-and recreate Trip with `docker compose up -d trip`. The worker accepts live offers using the same
-reservation confirmation workflow. Keep it `false` for manual Driver accept/reject tests and the
-smoke test above. Movement still follows the simulation API; automatic acceptance does not skip
-pickup/dropoff arrival checks.
+Nếu muốn Driver tự nhận chuyến trong buổi demo, đặt `SIMULATION_AUTO_ACCEPT_DRIVERS=true` trong
+`.env` và tạo lại Trip bằng `docker compose up -d trip`. Worker nhận lời mời đang có bằng cùng
+quy trình xác nhận reservation. Đặt lại `false` khi thử Driver nhận/từ chối thủ công hoặc chạy
+script kiểm tra nhanh ở trên. Xe vẫn di chuyển theo API mô phỏng; tự nhận chuyến không bỏ qua
+kiểm tra xe đã đến điểm đón/trả.
 
-An explicit insufficient-funds fixture can be exercised with:
+Để kiểm tra tình huống thiếu tiền một cách xác định, chạy:
 
 ```powershell
 py -3 scripts/check-simulation.py --rider rider096 --scenario insufficient
 ```
 
-This withdraws the fixture's entire available demo balance, verifies withdrawal replay uses the same
-request, then confirms a wallet quote. The test checks that no Driver invitation occurs, no funds
-remain held, and the trip can be cancelled. The fixture intentionally remains at zero balance;
-use the internal top-up API to fund it again. Do not use a Rider with an active trip or held funds.
+Script rút toàn bộ số dư khả dụng giả lập của Rider này, kiểm tra việc gửi lại cùng yêu cầu rút,
+rồi xác nhận báo giá thanh toán bằng ví. Kết quả cần có: không mời Driver, không còn tiền bị giữ
+và hủy được chuyến. Sau kiểm tra, Rider này cố ý còn số dư 0; dùng API nạp nội bộ nếu muốn cấp
+tiền lại. Không chọn Rider đang có chuyến hoạt động hoặc khoản tiền đang giữ.
 
-To verify release and reacquisition across a Driver rejection, run:
+Để kiểm tra trả khoản giữ cũ và giữ lại tiền sau khi Driver từ chối, chạy:
 
 ```powershell
 py -3 scripts/check-simulation.py --rider rider091 --method Wallet --scenario rematch
 ```
 
-This checks the first hold is returned, the rejected Driver is excluded, a new quote creates a
-new hold, and the replacement Driver completes the trip. Holds are identified by trip and quote;
-late messages for the previous quote cannot release the new hold. An additive migration records
-closed holds, including release-before-hold cases, without changing wallet balances or deleting data.
+Script kiểm tra khoản giữ đầu được trả, Driver đã từ chối bị loại, báo giá mới tạo khoản giữ
+mới và Driver thay thế hoàn tất chuyến. Khoản giữ được định danh theo chuyến và quote; message
+đến muộn của quote cũ không thể giải phóng khoản giữ mới. Migration bổ sung ghi nhận các khoản
+giữ đã đóng, kể cả tình huống yêu cầu trả đến trước yêu cầu giữ, mà không đổi số dư hay xóa dữ liệu.
 
-Fault/restart checks (run sequentially when no one else is using the local demo):
+Kiểm tra sự cố và khởi động lại; chạy tuần tự khi không ai khác dùng bản demo trên máy:
 
 ```powershell
 py -3 scripts/check-simulation.py --rider rider089 --scenario broker-recovery
 py -3 scripts/check-simulation.py --rider rider088 --scenario restart
 ```
 
-`broker-recovery` explicitly stops/restarts only this project's RabbitMQ, checks the hold request
-stays pending during the outage, then cancels after recovery and checks the wallet is restored.
-`restart` pauses the simulated pickup route, restarts only Matching, checks progress is retained,
-then resumes the route and completes payment. No volume is removed. Normal scenarios do not
-start or stop services.
+`broker-recovery` chỉ dừng rồi khởi động lại RabbitMQ của dự án, kiểm tra yêu cầu giữ tiền còn
+chờ trong lúc broker ngừng, sau đó hủy chuyến và xác nhận ví được hoàn lại. `restart` tạm dừng
+tuyến đến điểm đón, chỉ khởi động lại Matching, kiểm tra tiến độ vẫn còn, rồi tiếp tục tuyến và
+hoàn tất thanh toán. Không xóa volume. Những kịch bản thông thường không bật/tắt service.
 
-## Concurrency and permission checks
+## Kiểm tra thao tác đồng thời và phân quyền
 
 ```powershell
 py -3 scripts/check-wallet-concurrency.py --rider rider094
 ```
 
-The script verifies invalid credentials/tokens, Rider access to Driver/internal routes, Driver
-access to Rider top-ups, four simultaneous replays of a top-up and a withdrawal, and conflicting
-request bodies under the same key. It creates real simulated journal/history entries, but a
-successful run leaves the selected Rider's available balance unchanged. Use the default
-`WALLET_WITHDRAWAL_OUTCOME=Completed` and an idle Rider.
+Script kiểm tra tài khoản/token sai; Rider truy cập route Driver hoặc nội bộ; Driver truy cập
+API nạp ví Rider; bốn request nạp và rút gửi đồng thời cùng key; và cùng key nhưng nội dung
+khác nhau. Script tạo journal/lịch sử mô phỏng thật, nhưng nếu đạt thì số dư khả dụng của Rider
+được chọn không đổi. Dùng `WALLET_WITHDRAWAL_OUTCOME=Completed` mặc định và Rider không có
+chuyến hoạt động.
 
-## Deterministic COD failure fixtures
+## Fixture lỗi COD có kết quả xác định
 
-Set `PAYMENT_SIMULATION_OUTCOME=Declined` or `Timeout` in local `.env`, then recreate Payment
-with `docker compose up -d payment`. Complete a COD trip manually: it must enter `PaymentReview`
-without a cash journal or a `Paid` state. Timeout uses the bounded broker retry policy before faulting.
-Restore `PAYMENT_SIMULATION_OUTCOME=Pending`, recreate Payment, then use the assigned Driver token
-to call `POST /trips/{id}/retry-payment` with the latest `expectedVersion`. Wait for a pending
-payment, then confirm simulated cash collection. A repeated old payment attempt must not reset
-the declined result; a new authorized retry can resume it. These fixtures are local configuration,
-not request parameters accepted from Riders.
+Đặt `PAYMENT_SIMULATION_OUTCOME=Declined` hoặc `Timeout` trong `.env` trên máy, rồi tạo lại Payment
+bằng `docker compose up -d payment`. Hoàn tất một chuyến COD thủ công: chuyến phải vào
+`PaymentReview`, chưa có journal thu tiền mặt và chưa ở trạng thái `Paid`. Với `Timeout`, broker
+thử lại hữu hạn trước khi báo lỗi. Khôi phục `PAYMENT_SIMULATION_OUTCOME=Pending` và tạo lại
+Payment. Sau đó dùng token Driver của chuyến gọi `POST /trips/{id}/retry-payment` với
+`expectedVersion` mới nhất. Chờ giao dịch chuyển sang pending rồi xác nhận thu tiền mặt giả lập.
+Việc gửi lại nỗ lực thanh toán cũ không được xóa kết quả từ chối; một lần thử lại mới, đúng quyền,
+có thể tiếp tục xử lý. Đây là cấu hình fixture trên máy, không phải tham số request Rider được gửi.
 
-For the failure phase, `py -3 scripts/check-simulation.py --rider rider092 --method Cod
---scenario payment-review` runs a trip up to `PaymentReview` and prints its ID and assigned Driver.
-Use the requests in **8 - Recovery toolbox** after restoring the normal fixture. This intentionally
-leaves the Driver busy until the authorized retry and cash confirmation finish.
+Ở giai đoạn tạo lỗi, lệnh
+`py -3 scripts/check-simulation.py --rider rider092 --method Cod --scenario payment-review`
+chạy chuyến đến `PaymentReview` và in ID chuyến cùng Driver được ghép. Sau khi khôi phục fixture
+bình thường, dùng request trong **8 - Recovery toolbox**. Driver được giữ trạng thái bận cho đến
+khi thử lại hợp lệ và xác nhận thu tiền xong.
 
-## Zero-fare wallet regression
+## Kiểm tra hồi quy chuyến ví giá 0
 
-After building the current images, run the following with the API stack available. The temporary
-pricing override applies a 100% promotion; the `finally` block restores the original configuration.
-The first check completes a free Wallet trip; the second rejects four offers and verifies compensation.
-Both checks assert the quoted fare is zero and balances remain unchanged.
+Sau khi build image hiện tại và bật hệ thống API, chạy đoạn sau. Cấu hình giá tạm thời áp dụng
+khuyến mãi 100%; khối `finally` khôi phục cấu hình ban đầu. Ca đầu hoàn thành chuyến Wallet
+miễn phí; ca sau từ chối bốn lời mời và kiểm tra bồi thường. Cả hai ca đều xác nhận giá trên
+quote bằng 0 và số dư không đổi.
 
 ```powershell
 $previousPromotion = $env:PRICING_PROMOTION
@@ -141,17 +142,17 @@ try {
 }
 ```
 
-Zero-value trip holds and settlements retain their quote identity, journal and wallet history.
-Top-ups and withdrawals still require 10,000–5,000,000 VND. The additive migration preserves existing
-history and permits zero-value activities only for trip holds, releases, settlements and earnings.
+Khoản giữ và quyết toán chuyến giá 0 vẫn lưu đúng quote, journal và lịch sử ví. Nạp/rút vẫn yêu
+cầu từ 10.000 đến 5.000.000 VND. Migration bổ sung giữ lịch sử cũ và chỉ cho phép bút toán giá
+trị 0 ở nghiệp vụ giữ tiền chuyến, giải phóng khoản giữ, quyết toán và thu nhập.
 
-## Persisted simulation recovery
+## Kiểm tra phục hồi tiến độ mô phỏng đã lưu
 
-`SimulationRecoveryTests` runs against a temporary MongoDB container limited to 384 MB. It saves
-arrival progress without writing the Driver position, creates a new repository/workflow instance,
-and verifies that recovery writes the final position without advancing progress again. It also
-checks paused simulations, older documents and stale acknowledgements. The container has no project
-volume and is stopped after the test. Run the built test separately from builds:
+`SimulationRecoveryTests` dùng container MongoDB tạm, giới hạn 384 MB. Test lưu tiến độ xe đến
+nơi nhưng chưa ghi vị trí Driver, tạo lại repository/workflow rồi kiểm tra quá trình phục hồi ghi
+vị trí cuối mà không chạy thêm tiến độ. Test cũng kiểm tra mô phỏng đang tạm dừng, document cũ
+và phản hồi xác nhận đã lỗi thời. Container tạm không dùng volume của dự án và được dừng sau
+kiểm thử. Chạy test đã build riêng, không chạy song song với build:
 
 ```powershell
 dotnet test backend/tests/SwiftRide.Checks -c Release --no-build --no-restore --filter 'FullyQualifiedName~SimulationRecoveryTests'

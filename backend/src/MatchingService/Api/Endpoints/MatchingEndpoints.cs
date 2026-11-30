@@ -11,6 +11,18 @@ public static class MatchingEndpoints
                     queries.Contact(id, user.Actor(), ct)
             )
             .RequireAuthorization("service");
+        app.MapGet(
+                "/drivers/nearby",
+                (
+                    double latitude,
+                    double longitude,
+                    double? radiusMeters,
+                    int? limit,
+                    DriverQueries queries,
+                    CancellationToken ct
+                ) => queries.Nearby(latitude, longitude, radiusMeters, limit, ct)
+            )
+            .RequireAuthorization();
         app.MapPost("/match", (MatchRequest request, FindDriver useCase, CancellationToken ct) =>
                 useCase.Execute(request, ct)
             )

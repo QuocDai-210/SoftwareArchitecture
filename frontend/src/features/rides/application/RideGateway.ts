@@ -39,4 +39,5 @@ export interface RideGateway {
   book(booking: Booking, key: string): Promise<Trip>;
   act(trip: Trip, action: TripAction, reason?: string): Promise<void>;
   review(trip: Trip, rating: number, comment: string): Promise<void>;
+  nearbyDrivers?(latitude: number, longitude: number): Promise<Point[]>;
 }

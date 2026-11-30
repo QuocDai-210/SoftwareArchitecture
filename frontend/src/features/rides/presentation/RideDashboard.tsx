@@ -116,6 +116,8 @@ export function RideDashboard({
               destination={current?.destination ?? model.to}
               route={current ? current.quote?.route : model.preview}
               simulation={simulation}
+              showNearbyDrivers={Boolean(current) && !simulation}
+              loadNearbyDrivers={(lat, lng) => service.nearbyDrivers(lat, lng)}
               onSelect={selecting ? model.selectMap : undefined}
               onLocate={selecting ? () => model.locate() : undefined}
               locateLabel="Về vị trí mô phỏng của bạn"

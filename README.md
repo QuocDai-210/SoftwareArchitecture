@@ -19,6 +19,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\manage.ps1 up
 Trong `.env`, đặt `GEOAPIFY_API_KEY` và `NEXT_PUBLIC_GEOAPIFY_MAP_KEY` nếu muốn dùng tìm địa chỉ
 và bản đồ. Không đưa `.env` lên Git. Mở web tại <http://localhost:3000>.
 
+## Chạy Driver cho chuyến trên web
+
+```powershell
+py -3 scripts/drive-trip.py --rider <taikhoanrider>
+
 ## Tài khoản mô phỏng
 
 Khi `FIXTURES_ENABLED=true`, Trip Service tạo tối đa 100 Rider và Matching Service tạo tối đa

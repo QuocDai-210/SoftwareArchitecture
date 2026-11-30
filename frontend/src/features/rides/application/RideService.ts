@@ -45,6 +45,9 @@ export class RideService {
   review(trip: Trip, rating: number, comment: string) {
     return this.gateway.review(trip, rating, comment);
   }
+  nearbyDrivers(latitude: number, longitude: number) {
+    return this.gateway.nearbyDrivers?.(latitude, longitude) ?? Promise.resolve([]);
+  }
   async book(booking: Booking) {
     if (
       booking.pickup.latitude === booking.destination.latitude &&
