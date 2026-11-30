@@ -46,6 +46,9 @@ export function useRides(user: RideUser, service: RideService) {
   const pickupChanged = useRef(false);
   const sequence = useRef(0);
   const active = trips.find(isActiveTrip);
+  useEffect(() => {
+    if (active && !selected) setSelected(active.id);
+  }, [active, selected]);
   const currentId = selected ?? active?.id;
   const current = latestTrip(
     selectedDetail?.id === currentId ? selectedDetail : null,
@@ -104,19 +107,21 @@ export function useRides(user: RideUser, service: RideService) {
 
   const needsPolling = !!active;
   useEffect(() => {
-    if (!needsPolling) return;
     let pending = false;
-    const interval = setInterval(async () => {
-      if (pending || document.hidden) return;
-      pending = true;
-      try {
-        await reload();
-      } catch (e) {
-        setError((e as Error).message);
-      } finally {
-        pending = false;
-      }
-    }, 2000);
+    const interval = setInterval(
+      async () => {
+        if (pending || document.hidden) return;
+        pending = true;
+        try {
+          await reload();
+        } catch (e) {
+          setError((e as Error).message);
+        } finally {
+          pending = false;
+        }
+      },
+      needsPolling ? 2000 : 3000,
+    );
     return () => clearInterval(interval);
   }, [reload, needsPolling]);
 

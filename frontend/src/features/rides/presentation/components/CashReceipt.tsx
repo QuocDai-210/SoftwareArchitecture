@@ -25,7 +25,8 @@ export function CashReceipt({
         </p>
       </section>
     );
-  const settled = !!payment?.collectedAt;
+  const settled =
+    !!payment?.collectedAt || payment?.status === "Settled" || trip.status === "Paid";
   return (
     <section className="cash-receipt" aria-label="Thanh toán tiền mặt">
       <p className="eyebrow">THANH TOÁN TIỀN MẶT</p>
